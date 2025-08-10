@@ -1,0 +1,16 @@
+{% extends 'layouts/default.html.twig' %}
+
+{% block title %}{{ post.title ?? 'Default' }}{% endblock %}
+
+{% block content %}
+
+    {% if session().hasFlash('success') %}
+        {% for message in session().getFlash('success') %}
+            {{ message }}
+        {% endfor %}
+    {% endif %}
+    <div>
+        <h2 class="text-red-500">{{ post.title }}</h2>
+        <p>{{ post.body }}</p>
+    </div>
+{% endblock %}

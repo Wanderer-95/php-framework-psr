@@ -1,0 +1,17 @@
+#! /usr/bin/env php
+
+<?php
+
+use Wander\Framework\Console\Kernel;
+
+const BASE_URL = __DIR__;
+
+require_once BASE_URL.'/vendor/autoload.php';
+
+$container = require BASE_URL.'/config/services.php';
+
+$kernel = $container->get(Kernel::class);
+
+$status = $kernel->handle();
+
+exit($status);

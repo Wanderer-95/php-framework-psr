@@ -1,0 +1,13 @@
+{% extends 'layouts/default.html.twig' %}
+
+{% block content %}
+
+    {% if session().hasFlash('success') %}
+        <div>
+            {{ session().getFlash('success')[0] }}
+        </div>
+    {% endif %}
+
+    <h1>Home page</h1>
+
+{% endblock %}

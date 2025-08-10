@@ -1,0 +1,25 @@
+{% extends 'layouts/default.html.twig' %}
+
+{% block title %}Создание поста{% endblock %}
+
+{% block content %}
+    <div class="bg-gray-800 p-8 rounded-2xl shadow-xl w-full max-w-md">
+        <h1 class="text-2xl font-bold mb-6 text-center">Создание поста</h1>
+        <form action="/posts" method="POST" class="space-y-4">
+            <div>
+                <label for="title" class="block text-sm font-medium text-gray-300">Заголовок поста</label>
+                <input type="text" id="title" name="title" required
+                       class="mt-1 block w-full p-2 border border-gray-600 bg-gray-700 text-gray-100 rounded-xl focus:ring-blue-500 focus:border-blue-500">
+            </div>
+
+            <div>
+                <label for="body" class="block text-sm font-medium text-gray-300">Текст поста</label>
+                <textarea id="body" name="body" rows="5" required
+                          class="mt-1 block w-full p-2 border border-gray-600 bg-gray-700 text-gray-100 rounded-xl focus:ring-blue-500 focus:border-blue-500"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="cursor-pointer w-full bg-blue-600 text-white py-2 rounded-xl hover:bg-blue-700 transition">Создать пост</button>
+        </form>
+    </div>
+{% endblock %}
